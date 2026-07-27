@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html, body, #root { margin: 0; padding: 0; background: #0d0d0d; }
+  body {
+    font-family: 'Inter', -apple-system, system-ui, sans-serif;
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::-webkit-scrollbar { width: 9px; height: 9px; }
+  ::-webkit-scrollbar-thumb { background: #303030; }
+  ::-webkit-scrollbar-track { background: #181818; }
+
+  /* Visible keyboard focus, quiet on mouse */
+  :focus-visible { outline: 2px solid #14B8A6; outline-offset: 2px; }
+}
+
+@layer components {
+  /* Small uppercase eyebrow used across every surface */
+  .eyebrow {
+    @apply font-semibold text-[11px] uppercase text-teal;
+    letter-spacing: 1.1px;
+  }
+  .eyebrow-dim { @apply eyebrow text-dim; }
+
+  /* Section heading */
+  .h-section {
+    @apply font-medium text-[34px] leading-[1.2] m-0;
+    letter-spacing: -.36px;
+  }
+
+  /* Primary teal action */
+  .btn-teal {
+    @apply relative overflow-hidden inline-flex items-center justify-center
+           bg-teal text-deep border-0 font-bold text-[13px] uppercase cursor-pointer
+           transition-transform duration-200;
+    letter-spacing: 1.4px;
+  }
+  .btn-teal:hover { transform: translateY(-2px); box-shadow: 0 12px 30px -8px rgba(20,184,166,.6); }
+
+  /* Ghost / outline action */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center bg-transparent text-white
+           border border-white font-bold text-[13px] uppercase cursor-pointer
+           transition-colors duration-200;
+    letter-spacing: 1.4px;
+  }
+  .btn-ghost:hover { @apply bg-white text-surface; }
+
+  /* Hairline-bordered panel */
+  .panel { @apply bg-surface border border-line; }
+
+  /* Text that catches a slow highlight sweep — used only on headline accents */
+  .sheen {
+    background: linear-gradient(90deg, #fff 30%, #2DD4BF 50%, #fff 70%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    @apply animate-shimmer;
+  }
+
+  /* Perspective floor grid — the recurring "parking lot" motif */
+  .floor-grid {
+    background-image:
+      linear-gradient(#14b8a622 1px, transparent 1px),
+      linear-gradient(90deg, #14b8a622 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: linear-gradient(0deg, #000 5%, transparent 82%);
+    mask-image: linear-gradient(0deg, #000 5%, transparent 82%);
+    @apply animate-grid;
+  }
+}
+
+/* Rising taillights on the login panel. Declared here because no Tailwind
+   utility references it — the durations are per-particle inline. */
+@keyframes particle {
+  0%   { transform: translateY(0) translateX(0); opacity: 0; }
+  12%  { opacity: .9; }
+  85%  { opacity: .5; }
+  100% { transform: translateY(-380px) translateX(14px); opacity: 0; }
+}
+
+/* Respect the OS setting — ambient motion is decoration, never information */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}
