@@ -29,6 +29,14 @@ pnpm-debug.log*
 .eslintcache
 *.tsbuildinfo
 
+# Docker — the Dockerfiles, compose file, nginx.conf and .dockerignore are all
+# committed. Compose auto-loads these override files if present, so they hold
+# per-developer tweaks (published ports, extra mounts) and stay local.
+docker-compose.override.yml
+docker-compose.override.yaml
+compose.override.yml
+compose.override.yaml
+
 # Editor settings
 .vscode/
 .idea/

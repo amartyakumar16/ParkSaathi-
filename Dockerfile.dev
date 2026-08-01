@@ -1,0 +1,20 @@
+# syntax=docker/dockerfile:1
+
+# Dev image — runs the Vite dev server with HMR against a bind-mounted source
+# tree. The production image is in ./Dockerfile.
+FROM node:20-alpine
+
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+RUN npm ci
+
+COPY . .
+
+# Listen on every interface so the port publish from the host reaches it, and
+# poll for changes because bind-mounted filesystems drop inotify events.
+ENV IN_DOCKER=1
+
+EXPOSE 5173
+
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]

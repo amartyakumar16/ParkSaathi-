@@ -201,3 +201,32 @@ preferences, responsive layouts, and support for
 
 Before production release, complete keyboard-only, screen-reader, color
 contrast, zoom, and touch-target testing across every workflow.
+
+## Docker
+
+The production image builds the bundle with Node and serves the result from
+nginx, so the runtime image carries no toolchain — only the static output.
+
+```bash
+docker compose up -d --build web   # http://localhost:8080
+docker compose down                # stop and remove
+```
+
+To run the Vite dev server with hot reload in a container instead, use the
+opt-in `dev` profile. It bind-mounts the source tree and keeps the image's
+`node_modules`:
+
+```bash
+docker compose --profile dev up --build dev   # http://localhost:5173
+```
+
+Without Compose:
+
+```bash
+docker build -t parksaathi-frontend:latest .
+docker run -d -p 8080:80 --name parksaathi-web parksaathi-frontend:latest
+```
+
+Because the app uses `BrowserRouter`, `nginx.conf` falls back to `index.html`
+for unknown paths so deep links resolve. Fingerprinted files under `/assets`
+are cached for a year; `index.html` is never cached.

@@ -1,0 +1,63 @@
+# Dependencies — reinstalled inside the image from the lockfile
+node_modules/
+
+# Build output — produced by the builder stage, never copied in
+dist/
+dist-ssr/
+
+# Docker's own files
+Dockerfile
+Dockerfile.dev
+.dockerignore
+docker-compose.yml
+
+# Version control and CI
+.git/
+.gitignore
+.github/
+
+# Test and coverage output
+coverage/
+.nyc_output/
+
+# Local environment files and secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Tool caches
+.cache/
+.vite/
+.eslintcache
+*.tsbuildinfo
+
+# Editor settings
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Documentation
+README.md
+
+# Temporary files
+*.tmp
+*.temp
+*~

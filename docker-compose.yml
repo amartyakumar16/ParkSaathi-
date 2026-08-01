@@ -1,0 +1,27 @@
+services:
+  # Production: static bundle served by nginx. `docker compose up web`
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: parksaathi-frontend:latest
+    container_name: parksaathi-web
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+  # Development: Vite dev server with HMR. `docker compose --profile dev up dev`
+  dev:
+    profiles: ["dev"]
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    image: parksaathi-frontend:dev
+    container_name: parksaathi-dev
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app
+      # Keep the image's node_modules — the host tree has none on a clean clone,
+      # and native builds differ between the host OS and Alpine.
+      - /app/node_modules
